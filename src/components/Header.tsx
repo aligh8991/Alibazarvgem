@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 
 interface HeaderProps {
   lang: 'fa' | 'en' | 'ar';
@@ -18,6 +18,12 @@ const NAV_ITEMS = [
   { href: '#faq', label: { fa: 'سوالات و ضمانت', en: 'FAQ & Guarantee', ar: 'الأسئلة والضمان' } },
 ];
 
+const LANG_META: Record<'fa' | 'en' | 'ar', { flag: string; label: string; native: string }> = {
+  fa: { flag: 'IR', label: 'FA', native: 'فارسی (FA)' },
+  en: { flag: 'US', label: 'EN', native: 'English (EN)' },
+  ar: { flag: 'AE', label: 'AR', native: 'العربية (AR)' },
+};
+
 export const Header: React.FC<HeaderProps> = ({
   lang,
   onLangChange,
@@ -27,6 +33,18 @@ export const Header: React.FC<HeaderProps> = ({
   onSearchChange,
 }) => {
   const [dept, setDept] = useState('all');
+  const [langMenuOpen, setLangMenuOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const onDocClick = (e: MouseEvent) => {
+      if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
+        setLangMenuOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', onDocClick);
+    return () => document.removeEventListener('mousedown', onDocClick);
+  }, []);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -35,7 +53,7 @@ export const Header: React.FC<HeaderProps> = ({
   };
 
   return (
-    <header className="site-header">
+    <header className="site-header" id="top">
       <div className="container header-inner">
         <a href="#tracking" className="header-deliver">
           <span className="header-deliver-label">
@@ -81,17 +99,42 @@ export const Header: React.FC<HeaderProps> = ({
             </span>
           </a>
 
-          <div className="lang-switcher" role="group" aria-label="Language">
-            {(['fa', 'en', 'ar'] as const).map((code) => (
-              <button
-                key={code}
-                type="button"
-                className={`lang-btn ${lang === code ? 'active' : ''}`}
-                onClick={() => onLangChange(code)}
-              >
-                {code === 'fa' ? 'فا' : code === 'en' ? 'EN' : 'عر'}
-              </button>
-            ))}
+          {/* Collapsible Amazon-style Region/Language Dropdown (not inline pills) */}
+          <div className="locale-dropdown" ref={menuRef}>
+            <button
+              type="button"
+              className="locale-trigger"
+              aria-expanded={langMenuOpen}
+              aria-haspopup="menu"
+              onClick={() => setLangMenuOpen((prev) => !prev)}
+            >
+              <span className="locale-code">{LANG_META[lang].label}</span>
+              <span className="locale-caret" aria-hidden="true">▾</span>
+            </button>
+
+            {langMenuOpen && (
+              <div className="locale-popover" role="menu">
+                <div className="locale-popover-title">
+                  {lang === 'fa' ? 'انتخاب زبان' : lang === 'ar' ? 'اختر اللغة' : 'Change language'}
+                </div>
+                {(['fa', 'en', 'ar'] as const).map((code) => (
+                  <button
+                    key={code}
+                    type="button"
+                    role="menuitemradio"
+                    aria-checked={lang === code}
+                    className={`locale-option ${lang === code ? 'active' : ''}`}
+                    onClick={() => {
+                      onLangChange(code);
+                      setLangMenuOpen(false);
+                    }}
+                  >
+                    <span className="locale-radio" aria-hidden="true" />
+                    <span>{LANG_META[code].native}</span>
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
 
           <button type="button" className="cart-btn" onClick={onOpenCart}>
