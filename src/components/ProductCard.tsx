@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import type { Locale, PackOption, Product, SubscriptionCadence } from '../types/commerce';
 import type { Dictionary } from '../utils/i18n';
 import { t } from '../utils/i18n';
@@ -45,7 +46,7 @@ export function ProductCard({ product, locale, dict, onAddToCart }: Props) {
     <article className="card">
       <div
         className="card-visual"
-        style={{ background: `linear-gradient(135deg, ${product.accentColor}, #2b3326)` }}
+        style={{ background: `linear-gradient(135deg, ${product.accentColor}, #1d2935)` }}
       >
         <span className="card-emoji" aria-hidden="true">
           {product.icon}
@@ -54,14 +55,9 @@ export function ProductCard({ product, locale, dict, onAddToCart }: Props) {
       </div>
 
       <div className="card-body">
+        <span className="grade-tag">{product.grade[locale]}</span>
         <h3 className="card-title">{product.name[locale]}</h3>
         <p className="card-desc">{product.description[locale]}</p>
-
-        <div className="card-specs">
-          <span>
-            <strong>{t(dict, 'shelfLife')}</strong> {product.shelfLife[locale]}
-          </span>
-        </div>
 
         <PackSelector
           packs={product.packs}
@@ -73,26 +69,22 @@ export function ProductCard({ product, locale, dict, onAddToCart }: Props) {
 
         <div className="purchase-mode">
           <label className="mode-row">
-            <span>
-              <input
-                type="radio"
-                name={`mode-${product.id}`}
-                checked={!isSubscription}
-                onChange={() => setIsSubscription(false)}
-              />{' '}
-              {t(dict, 'oneTimePurchase')}
-            </span>
+            <input
+              type="radio"
+              name={`mode-${product.id}`}
+              checked={!isSubscription}
+              onChange={() => setIsSubscription(false)}
+            />
+            <span>{t(dict, 'oneTimePurchase')}</span>
           </label>
           <label className="mode-row">
-            <span>
-              <input
-                type="radio"
-                name={`mode-${product.id}`}
-                checked={isSubscription}
-                onChange={() => setIsSubscription(true)}
-              />{' '}
-              {t(dict, 'subscribeSave', { discount: product.subscriptionDiscountPct })}
-            </span>
+            <input
+              type="radio"
+              name={`mode-${product.id}`}
+              checked={isSubscription}
+              onChange={() => setIsSubscription(true)}
+            />
+            <span>{t(dict, 'subscribeSave', { discount: product.subscriptionDiscountPct })}</span>
           </label>
           {isSubscription && (
             <select
@@ -122,6 +114,13 @@ export function ProductCard({ product, locale, dict, onAddToCart }: Props) {
         <button type="button" className="btn btn-primary" onClick={handleAdd}>
           {justAdded ? t(dict, 'addedToCart') : t(dict, 'addToCart')}
         </button>
+
+        <div className="card-links">
+          <Link to={`/products/${product.id}`}>{t(dict, 'viewDetails')}</Link>
+          <Link to={`/wholesale?sku=${encodeURIComponent(selectedPack.sku)}`}>
+            {t(dict, 'bulkInquiryLink')}
+          </Link>
+        </div>
       </div>
     </article>
   );

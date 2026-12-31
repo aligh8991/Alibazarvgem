@@ -45,9 +45,7 @@ export function CartDrawer({
                 <div className="cart-item-top">
                   <div>
                     <strong>{item.name[locale]}</strong>
-                    {item.packLabel && (
-                      <div className="card-desc">{item.packLabel[locale]}</div>
-                    )}
+                    {item.packLabel && <div className="card-desc">{item.packLabel[locale]}</div>}
                     {item.isSubscription && (
                       <div className="card-desc">
                         {t(dict, 'subLabel')} • {item.cadence}
@@ -55,30 +53,18 @@ export function CartDrawer({
                     )}
                     {item.giftNote && <div className="card-desc">“{item.giftNote}”</div>}
                   </div>
-                  <button
-                    type="button"
-                    className="lang-btn"
-                    onClick={() => onRemove(item.id)}
-                  >
-                    {t(dict, 'remove')}
+                  <button type="button" className="qty-btn" onClick={() => onRemove(item.id)}>
+                    ✕
                   </button>
                 </div>
 
                 <div className="cart-item-controls">
                   <div>
-                    <button
-                      type="button"
-                      className="qty-btn"
-                      onClick={() => onUpdateQty(item.id, -1)}
-                    >
+                    <button type="button" className="qty-btn" onClick={() => onUpdateQty(item.id, -1)}>
                       −
                     </button>{' '}
                     <span className="tabular-nums">{item.quantity}</span>{' '}
-                    <button
-                      type="button"
-                      className="qty-btn"
-                      onClick={() => onUpdateQty(item.id, 1)}
-                    >
+                    <button type="button" className="qty-btn" onClick={() => onUpdateQty(item.id, 1)}>
                       +
                     </button>
                   </div>
