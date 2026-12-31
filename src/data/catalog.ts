@@ -1,0 +1,220 @@
+import type { Product } from '../types/commerce';
+
+export const CATALOG_PRODUCTS: Product[] = [
+  {
+    id: 'prod-saffron-negin',
+    category: 'saffron',
+    name: {
+      fa: 'زعفران سوپرنگین قائنات',
+      en: 'Qaenat Super Negin Saffron',
+      ar: 'زعفران سوبر نقين قائنات'
+    },
+    description: {
+      fa: 'رشته‌های درشت و تمام‌قرمز برداشت امسالی با عطر و قدرت رنگ‌دهی بالا.',
+      en: 'Single-origin crimson saffron threads with high crocin aroma and deep color yield.',
+      ar: 'خيوط زعفران حمراء فاخرة من حصاد العام برائحة قوية ولون غني.'
+    },
+    origin: {
+      fa: 'قائنات، خراسان جنوبی',
+      en: 'Qaenat, South Khorasan',
+      ar: 'قائنات، خراسان الجنوبية'
+    },
+    shelfLife: {
+      fa: '۲۴ ماه',
+      en: '24 months',
+      ar: '٢٤ شهراً'
+    },
+    accentColor: '#d97706',
+    icon: '🌺',
+    subscriptionDiscountPct: 10,
+    packs: [
+      {
+        id: 'saf-1g',
+        label: { fa: '۱ مثقال (۴.۶ گرم)', en: '4.6 g Jar', ar: '٤.٦ جم' },
+        amount: 4.6,
+        unit: 'g',
+        priceToman: 590000,
+        sku: 'SAF-NEG-4.6G'
+      },
+      {
+        id: 'saf-2m',
+        label: { fa: '۲ مثقال (۹.۲ گرم)', en: '9.2 g Tin', ar: '٩.٢ جم' },
+        amount: 9.2,
+        unit: 'g',
+        priceToman: 1120000,
+        sku: 'SAF-NEG-9.2G',
+        badge: 'best_value'
+      },
+      {
+        id: 'saf-5m',
+        label: { fa: '۵ مثقال (۲۳ گرم)', en: '23 g Reserve Box', ar: '٢٣ جم' },
+        amount: 23,
+        unit: 'g',
+        priceToman: 2680000,
+        sku: 'SAF-NEG-23G'
+      }
+    ]
+  },
+  {
+    id: 'prod-olive-oil-rudbar',
+    category: 'olive_oil',
+    name: {
+      fa: 'روغن زیتون فرابکر رودبار',
+      en: 'Rudbar Extra Virgin Olive Oil',
+      ar: 'زيت زيتون بكر ممتاز رودبار'
+    },
+    description: {
+      fa: 'پرس سرد با اسیدیته پایین، طعم متعادل و بسته‌بندی تیره ضدنور.',
+      en: 'Cold-pressed early harvest olive oil bottled in UV-protective glass.',
+      ar: 'معصور على البارد بحموضة منخفضة وعبوة داكنة حامية من الضوء.'
+    },
+    origin: {
+      fa: 'رودبار، گیلان',
+      en: 'Rudbar, Gilan',
+      ar: 'رودبار، جيلان'
+    },
+    shelfLife: {
+      fa: '۱۸ ماه',
+      en: '18 months',
+      ar: '١٨ شهراً'
+    },
+    accentColor: '#4d6b3c',
+    icon: '🫒',
+    subscriptionDiscountPct: 8,
+    packs: [
+      {
+        id: 'oil-500',
+        label: { fa: '۵۰۰ میلی‌لیتر', en: '500 ml Bottle', ar: '٥٠٠ مل' },
+        amount: 500,
+        unit: 'ml',
+        priceToman: 420000,
+        sku: 'OIL-RUD-500ML'
+      },
+      {
+        id: 'oil-1l',
+        label: { fa: '۱ لیتر', en: '1 L Bottle', ar: '١ لتر' },
+        amount: 1000,
+        unit: 'ml',
+        priceToman: 780000,
+        sku: 'OIL-RUD-1L',
+        badge: 'best_value'
+      },
+      {
+        id: 'oil-3l',
+        label: { fa: '۳ لیتر (خانوادگی)', en: '3 L Family Tin', ar: '٣ لتر' },
+        amount: 3000,
+        unit: 'ml',
+        priceToman: 2150000,
+        sku: 'OIL-RUD-3L'
+      }
+    ]
+  },
+  {
+    id: 'prod-pistachio-rafsanjan',
+    category: 'nuts',
+    name: {
+      fa: 'پسته اکبری برشته رفسنجان',
+      en: 'Rafsanjan Akbari Pistachios',
+      ar: 'فستق أكبري محمص رفسنجان'
+    },
+    description: {
+      fa: 'پسته درشت و خندان برشته‌شده با نمک دریا، ترد و تازه.',
+      en: 'Long-kernel Akbari pistachios lightly roasted with sea salt for crisp crunch.',
+      ar: 'فستق أكبري فاخر محمص بملح البحر الخفيف بقرمشة طازجة.'
+    },
+    origin: {
+      fa: 'رفسنجان، کرمان',
+      en: 'Rafsanjan, Kerman',
+      ar: 'رفسنجان، كرمان'
+    },
+    shelfLife: {
+      fa: '۱۲ ماه',
+      en: '12 months',
+      ar: '١٢ شهراً'
+    },
+    accentColor: '#7c8b4e',
+    icon: '🌰',
+    subscriptionDiscountPct: 12,
+    packs: [
+      {
+        id: 'pis-250',
+        label: { fa: '۲۵۰ گرم', en: '250 g Pouch', ar: '٢٥٠ جم' },
+        amount: 250,
+        unit: 'g',
+        priceToman: 295000,
+        sku: 'PIS-AKB-250G'
+      },
+      {
+        id: 'pis-500',
+        label: { fa: '۵۰۰ گرم', en: '500 g Pouch', ar: '٥٠٠ جم' },
+        amount: 500,
+        unit: 'g',
+        priceToman: 560000,
+        sku: 'PIS-AKB-500G',
+        badge: 'best_value'
+      },
+      {
+        id: 'pis-1kg',
+        label: { fa: '۱ کیلوگرم', en: '1 kg Value Pack', ar: '١ كجم' },
+        amount: 1000,
+        unit: 'g',
+        priceToman: 1040000,
+        sku: 'PIS-AKB-1KG'
+      }
+    ]
+  },
+  {
+    id: 'prod-dates-mazafati',
+    category: 'dates',
+    name: {
+      fa: 'خرما مضافتی دست‌چین بم',
+      en: 'Bam Mazafati Dates',
+      ar: 'تمور مضافتي فاخرة بم'
+    },
+    description: {
+      fa: 'نرم، گوشتی و شیرینی طبیعی بدون شیره افزوده، بسته‌بندی بهداشتی.',
+      en: 'Soft, naturally sweet dark dates hand-sorted with no added syrup.',
+      ar: 'تمور طرية وغنية بحلاوة طبيعية دون إضافة سكر أو شراب.'
+    },
+    origin: {
+      fa: 'بم، کرمان',
+      en: 'Bam, Kerman',
+      ar: 'بم، كرمان'
+    },
+    shelfLife: {
+      fa: '۱۸ ماه (یخچالی)',
+      en: '18 months (chilled)',
+      ar: '١٨ شهراً (مبرد)'
+    },
+    accentColor: '#9a4f38',
+    icon: '🌴',
+    subscriptionDiscountPct: 10,
+    packs: [
+      {
+        id: 'dat-600',
+        label: { fa: '۶۰۰ گرم', en: '600 g Box', ar: '٦٠٠ جم' },
+        amount: 600,
+        unit: 'g',
+        priceToman: 145000,
+        sku: 'DAT-MAZ-600G'
+      },
+      {
+        id: 'dat-1200',
+        label: { fa: '۱.۲ کیلوگرم', en: '1.2 kg Twin Box', ar: '١.٢ كجم' },
+        amount: 1200,
+        unit: 'g',
+        priceToman: 270000,
+        sku: 'DAT-MAZ-1.2KG',
+        badge: 'best_value'
+      },
+      {
+        id: 'dat-2500',
+        label: { fa: '۲.۵ کیلوگرم', en: '2.5 kg Family Crate', ar: '٢.٥ كجم' },
+        amount: 2500,
+        unit: 'g',
+        priceToman: 520000,
+        sku: 'DAT-MAZ-2.5KG'
+      }
+    ]
+  }
+];
