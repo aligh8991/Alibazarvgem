@@ -1,9 +1,6 @@
 export type Locale = 'fa' | 'en' | 'ar';
-
 export type LocalizedText = Record<Locale, string>;
-
 export type ProductCategory = 'saffron' | 'olive_oil' | 'nuts' | 'dates';
-
 export type SubscriptionCadence = 'biweekly' | 'monthly' | 'quarterly';
 
 export interface PackOption {
@@ -21,6 +18,8 @@ export interface Product {
   category: ProductCategory;
   name: LocalizedText;
   description: LocalizedText;
+  grade: LocalizedText;
+  storageNote: LocalizedText;
   origin: LocalizedText;
   shelfLife: LocalizedText;
   accentColor: string;
