@@ -2,17 +2,17 @@
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#161311"/>
-      <stop offset="100%" stop-color="#261e18"/>
+      <stop offset="100%" stop-color="#282019"/>
     </linearGradient>
   </defs>
   <rect width="800" height="500" fill="url(#bg)"/>
-  <rect x="28" y="28" width="744" height="444" rx="18" fill="none" stroke="#c69e63" stroke-opacity="0.24" stroke-width="1.5"/>
+  <rect x="26" y="26" width="748" height="448" rx="18" fill="none" stroke="#cfa669" stroke-opacity="0.28" stroke-width="1.5"/>
   
-        <ellipse cx="400" cy="285" rx="135" ry="72" fill="#c69e63" fill-opacity="0.12" stroke="#c69e63" stroke-opacity="0.45" stroke-width="1.5"/>
-        <ellipse cx="368" cy="278" rx="22" ry="13" transform="rotate(-18 368 278)" fill="#c69e63" fill-opacity="0.55"/>
-        <ellipse cx="405" cy="296" rx="24" ry="14" transform="rotate(14 405 296)" fill="#c69e63" fill-opacity="0.42"/>
-        <ellipse cx="436" cy="272" rx="20" ry="12" transform="rotate(-8 436 272)" fill="#c69e63" fill-opacity="0.65"/>
+        <ellipse cx="400" cy="215" rx="135" ry="68" fill="#cfa669" fill-opacity="0.14" stroke="#cfa669" stroke-opacity="0.5" stroke-width="1.8"/>
+        <ellipse cx="366" cy="210" rx="24" ry="14" transform="rotate(-18 366 210)" fill="#cfa669" fill-opacity="0.62"/>
+        <ellipse cx="405" cy="226" rx="26" ry="15" transform="rotate(14 405 226)" fill="#cfa669" fill-opacity="0.48"/>
+        <ellipse cx="438" cy="204" rx="22" ry="13" transform="rotate(-8 438 204)" fill="#cfa669" fill-opacity="0.72"/>
         
-  <text x="400" y="424" text-anchor="middle" fill="#f3ede2" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="600" letter-spacing="1.5">AKBARI ROASTED</text>
-  <text x="400" y="452" text-anchor="middle" fill="#cbb99e" font-family="system-ui, -apple-system, sans-serif" font-size="14" letter-spacing="2">PANTRY EDITION · PISTACHIOS</text>
+  <text x="400" y="392" text-anchor="middle" fill="#f4efe6" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="700" letter-spacing="2">AKBARI ROASTED</text>
+  <text x="400" y="428" text-anchor="middle" fill="#d3c2a8" font-family="system-ui, -apple-system, sans-serif" font-size="16" letter-spacing="2.5">PANTRY EDITION · PISTACHIOS</text>
 </svg>
