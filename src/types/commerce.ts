@@ -22,8 +22,7 @@ export interface Product {
   storageNote: LocalizedText;
   origin: LocalizedText;
   shelfLife: LocalizedText;
-  accentColor: string;
-  icon: string;
+  imageSrc: string;
   subscriptionDiscountPct: number;
   packs: [PackOption, PackOption, PackOption];
 }
@@ -35,8 +34,7 @@ export interface GiftBundle {
   itemsSummary: LocalizedText;
   priceToman: number;
   compareAtToman: number;
-  accentColor: string;
-  icon: string;
+  imageSrc: string;
 }
 
 export interface CartItem {
