@@ -20,7 +20,8 @@ export const GIFT_BUNDLES: GiftBundle[] = [
     },
     priceToman: 1190000,
     compareAtToman: 1295000,
-    imageSrc: '/images/bundle-classic.svg'
+    imageSrc: './images/bundle-classic.svg',
+    accentColor: '#cfa365'
   },
   {
     id: 'bundle-kitchen-pantry',
@@ -41,6 +42,7 @@ export const GIFT_BUNDLES: GiftBundle[] = [
     },
     priceToman: 1750000,
     compareAtToman: 1900000,
-    imageSrc: '/images/bundle-kitchen.svg'
+    imageSrc: './images/bundle-kitchen.svg',
+    accentColor: '#7a2e3a'
   }
 ];
