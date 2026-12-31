@@ -1,52 +1,52 @@
 import { useState } from 'react';
+import { GIFT_BUNDLES } from '../data/bundles';
 import type { GiftBundle, Locale } from '../types/commerce';
 import type { Dictionary } from '../utils/i18n';
 import { t } from '../utils/i18n';
 import { formatPrice } from '../utils/currency';
 
 interface Props {
-  bundles: GiftBundle[];
   locale: Locale;
   dict: Dictionary;
   onAddBundle: (bundle: GiftBundle, giftNote: string) => void;
 }
 
-export function BundleSection({ bundles, locale, dict, onAddBundle }: Props) {
+export function BundleSection({ locale, dict, onAddBundle }: Props) {
   const [notes, setNotes] = useState<Record<string, string>>({});
 
   return (
-    <section id="bundles" className="section">
+    <section className="section" id="bundles">
       <div className="section-header">
         <h2 className="section-title">{t(dict, 'bundlesTitle')}</h2>
         <p className="section-subtitle">{t(dict, 'bundlesSubtitle')}</p>
       </div>
 
       <div className="bundles-grid">
-        {bundles.map((bundle) => (
+        {GIFT_BUNDLES.map((bundle) => (
           <article key={bundle.id} className="card">
-            <div
-              className="card-visual"
-              style={{ background: `linear-gradient(135deg, ${bundle.accentColor}, #2b3326)` }}
-            >
-              <span className="card-emoji" aria-hidden="true">
-                {bundle.icon}
-              </span>
-              <span className="card-meta-pill">{t(dict, 'navBundles')}</span>
+            <div className="card-media">
+              <img src={bundle.imageSrc} alt={bundle.name[locale]} loading="lazy" />
+              <span className="card-origin-chip">{t(dict, 'navBundles')}</span>
             </div>
+
             <div className="card-body">
               <h3 className="card-title">{bundle.name[locale]}</h3>
               <p className="card-desc">{bundle.description[locale]}</p>
-              <div className="card-specs">
-                <strong>{bundle.itemsSummary[locale]}</strong>
-              </div>
-              <input
-                type="text"
-                className="gift-input"
-                placeholder={t(dict, 'giftNotePlaceholder')}
-                aria-label={t(dict, 'giftNoteLabel')}
-                value={notes[bundle.id] ?? ''}
-                onChange={(e) => setNotes((prev) => ({ ...prev, [bundle.id]: e.target.value }))}
-              />
+              <div className="grade-tag">{bundle.itemsSummary[locale]}</div>
+
+              <label className="field-label">
+                <span>{t(dict, 'giftNoteLabel')}</span>
+                <input
+                  type="text"
+                  className="search-input"
+                  placeholder={t(dict, 'giftNotePlaceholder')}
+                  value={notes[bundle.id] ?? ''}
+                  onChange={(e) =>
+                    setNotes((prev) => ({ ...prev, [bundle.id]: e.target.value }))
+                  }
+                />
+              </label>
+
               <div className="price-row">
                 <span className="price-main tabular-nums">
                   {formatPrice(bundle.priceToman, locale, t(dict, 'toman'))}
@@ -55,6 +55,7 @@ export function BundleSection({ bundles, locale, dict, onAddBundle }: Props) {
                   {formatPrice(bundle.compareAtToman, locale, t(dict, 'toman'))}
                 </span>
               </div>
+
               <button
                 type="button"
                 className="btn btn-primary"
