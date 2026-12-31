@@ -6,12 +6,12 @@
     </linearGradient>
   </defs>
   <rect width="800" height="500" fill="url(#bg)"/>
-  <rect x="26" y="26" width="748" height="448" rx="18" fill="none" stroke="#c2a572" stroke-opacity="0.28" stroke-width="1.5"/>
+  <rect x="26" y="26" width="748" height="448" rx="18" fill="none" stroke="#c2a572" stroke-opacity="0.34" stroke-width="1.5"/>
   
-        <rect x="370" y="102" width="60" height="24" rx="6" fill="none" stroke="#c2a572" stroke-width="2.2"/>
-        <path d="M354 126 L446 126 L466 168 L466 308 Q466 324 450 324 L350 324 Q334 324 334 308 L334 168 Z" fill="#c2a572" fill-opacity="0.16" stroke="#c2a572" stroke-width="2.2"/>
-        <line x1="354" y1="218" x2="446" y2="218" stroke="#c2a572" stroke-opacity="0.6" stroke-width="1.8"/>
+        <rect x="370" y="102" width="60" height="24" rx="6" fill="none" stroke="#c2a572" stroke-width="2.4"/>
+        <path d="M354 126 L446 126 L466 168 L466 308 Q466 324 450 324 L350 324 Q334 324 334 308 L334 168 Z" fill="#3f5d2b" fill-opacity="0.45" stroke="#c2a572" stroke-width="2.4"/>
+        <line x1="354" y1="218" x2="446" y2="218" stroke="#c2a572" stroke-opacity="0.7" stroke-width="2"/>
         
   <text x="400" y="392" text-anchor="middle" fill="#f4efe6" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="700" letter-spacing="2">RUDBAR COLD-PRESSED</text>
-  <text x="400" y="428" text-anchor="middle" fill="#d3c2a8" font-family="system-ui, -apple-system, sans-serif" font-size="16" letter-spacing="2.5">FIRST HARVEST · OLIVE OIL</text>
+  <text x="400" y="428" text-anchor="middle" fill="#d9c8ae" font-family="system-ui, -apple-system, sans-serif" font-size="16" letter-spacing="2.5">FIRST HARVEST · OLIVE OIL</text>
 </svg>
