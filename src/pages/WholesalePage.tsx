@@ -12,7 +12,7 @@ export function WholesalePage({ dict }: Props) {
   const sku = params.get('sku') ?? '';
   const [company, setCompany] = useState('');
   const [contact, setContact] = useState('');
-  const [notes, setNotes] = useState(sku ? `Interested in bulk/case pricing for ${sku}` : '');
+  const [notes, setNotes] = useState(sku ? t(dict, 'wholesaleSkuPrefix', { sku }) : '');
   const [submitted, setSubmitted] = useState(false);
 
   const handleSubmit = (e: FormEvent) => {

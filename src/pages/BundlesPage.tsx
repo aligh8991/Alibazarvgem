@@ -24,12 +24,9 @@ export function BundlesPage({ locale, dict, onAddBundle }: Props) {
       <div className="bundles-grid">
         {GIFT_BUNDLES.map((bundle) => (
           <article key={bundle.id} className="card">
-            <div
-              className="card-visual"
-              style={{ background: `linear-gradient(135deg, ${bundle.accentColor}, #1d2935)` }}
-            >
-              <span className="card-emoji">{bundle.icon}</span>
-              <span className="card-meta-pill">{t(dict, 'navBundles')}</span>
+            <div className="card-media">
+              <img src={bundle.imageSrc} alt={bundle.name[locale]} loading="lazy" />
+              <span className="card-origin-chip">{t(dict, 'navBundles')}</span>
             </div>
             <div className="card-body">
               <h2 className="card-title">{bundle.name[locale]}</h2>

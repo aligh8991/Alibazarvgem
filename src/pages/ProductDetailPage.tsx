@@ -43,25 +43,18 @@ export function ProductDetailPage({ locale, dict, onAddToCart }: Props) {
   return (
     <main className="container section">
       <div className="pdp-layout">
-        <div
-          className="card"
-          style={{
-            minHeight: 240,
-            background: `linear-gradient(135deg, ${product.accentColor}, #1d2935)`,
-            color: '#fff',
-            padding: 24,
-            justifyContent: 'space-between'
-          }}
-        >
-          <span style={{ fontSize: '3.5rem' }}>{product.icon}</span>
-          <div>
+        <div className="card">
+          <div className="pdp-media">
+            <img src={product.imageSrc} alt={product.name[locale]} />
+          </div>
+          <div className="card-body">
             <div className="grade-tag">{product.grade[locale]}</div>
-            <p style={{ marginTop: 10 }}>{product.storageNote[locale]}</p>
+            <p className="card-desc">{product.storageNote[locale]}</p>
           </div>
         </div>
 
         <div className="card card-body">
-          <h1 className="card-title" style={{ fontSize: '1.5rem' }}>
+          <h1 className="card-title" style={{ fontSize: '1.45rem' }}>
             {product.name[locale]}
           </h1>
           <p className="card-desc">{product.description[locale]}</p>
@@ -120,7 +113,7 @@ export function ProductDetailPage({ locale, dict, onAddToCart }: Props) {
           </button>
 
           <div className="card-links">
-            <Link to="/catalog">← {t(dict, 'navCatalog')}</Link>
+            <Link to="/catalog">{t(dict, 'navCatalog')}</Link>
             <Link to={`/wholesale?sku=${encodeURIComponent(selectedPack.sku)}`}>
               {t(dict, 'bulkInquiryLink')}
             </Link>

@@ -4,6 +4,7 @@ import { GIFT_BUNDLES } from '../data/bundles';
 import type { Locale, PackOption, Product, SubscriptionCadence } from '../types/commerce';
 import type { Dictionary } from '../utils/i18n';
 import { t } from '../utils/i18n';
+import { formatNumber } from '../utils/currency';
 import { ProductCard } from '../components/ProductCard';
 
 interface Props {
@@ -38,16 +39,16 @@ export function HomePage({ locale, dict, onAddProduct }: Props) {
 
         <div className="trust-strip">
           <div className="trust-box">
-            <strong>{t(dict, 'navCatalog')}</strong>
-            <span>3 custom pack sizes + live unit pricing</span>
+            <strong>{t(dict, 'trustCatalogTitle')}</strong>
+            <span>{t(dict, 'trustCatalogDesc')}</span>
           </div>
           <div className="trust-box">
-            <strong>{t(dict, 'navSubscriptions')}</strong>
-            <span>Scheduled reorders with member discounts</span>
+            <strong>{t(dict, 'trustSubsTitle')}</strong>
+            <span>{t(dict, 'trustSubsDesc')}</span>
           </div>
           <div className="trust-box">
-            <strong>{t(dict, 'navWholesale')}</strong>
-            <span>RFQ intake ready for B2B & future vendors</span>
+            <strong>{t(dict, 'trustWholesaleTitle')}</strong>
+            <span>{t(dict, 'trustWholesaleDesc')}</span>
           </div>
         </div>
       </section>
@@ -73,13 +74,15 @@ export function HomePage({ locale, dict, onAddProduct }: Props) {
       <section className="section">
         <div className="section-header">
           <h2 className="section-title">{t(dict, 'bundlesTitle')}</h2>
-          <p className="section-subtitle">{GIFT_BUNDLES.length} curated assortments ready to ship</p>
+          <p className="section-subtitle">
+            {t(dict, 'bundlesPreviewDesc', { count: formatNumber(GIFT_BUNDLES.length, locale) })}
+          </p>
         </div>
         <div className="hero-actions">
           <Link to="/bundles" className="btn btn-primary">
             {t(dict, 'heroSecondary')}
           </Link>
-          <Link to="/wholesale" className="btn btn-outline-light" style={{ color: 'var(--slate-header)', borderColor: 'var(--border-color)' }}>
+          <Link to="/wholesale" className="btn btn-outline-slate">
             {t(dict, 'navWholesale')}
           </Link>
         </div>
