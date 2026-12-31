@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#121513"/>
+      <stop offset="100%" stop-color="#1d241f"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <rect x="28" y="28" width="744" height="444" rx="18" fill="none" stroke="#b89b6a" stroke-opacity="0.24" stroke-width="1.5"/>
+  
+        <rect x="368" y="160" width="64" height="26" rx="6" fill="none" stroke="#b89b6a" stroke-width="2"/>
+        <path d="M352 186 L448 186 L468 228 L468 380 Q468 398 450 398 L350 398 Q332 398 332 380 L332 228 Z" fill="#b89b6a" fill-opacity="0.14" stroke="#b89b6a" stroke-width="2"/>
+        <line x1="352" y1="275" x2="448" y2="275" stroke="#b89b6a" stroke-opacity="0.5" stroke-width="1.5"/>
+        
+  <text x="400" y="424" text-anchor="middle" fill="#f3ede2" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="600" letter-spacing="1.5">RUDBAR COLD-PRESSED</text>
+  <text x="400" y="452" text-anchor="middle" fill="#cbb99e" font-family="system-ui, -apple-system, sans-serif" font-size="14" letter-spacing="2">FIRST HARVEST · OLIVE OIL</text>
+</svg>

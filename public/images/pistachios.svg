@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#161311"/>
+      <stop offset="100%" stop-color="#261e18"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <rect x="28" y="28" width="744" height="444" rx="18" fill="none" stroke="#c69e63" stroke-opacity="0.24" stroke-width="1.5"/>
+  
+        <ellipse cx="400" cy="285" rx="135" ry="72" fill="#c69e63" fill-opacity="0.12" stroke="#c69e63" stroke-opacity="0.45" stroke-width="1.5"/>
+        <ellipse cx="368" cy="278" rx="22" ry="13" transform="rotate(-18 368 278)" fill="#c69e63" fill-opacity="0.55"/>
+        <ellipse cx="405" cy="296" rx="24" ry="14" transform="rotate(14 405 296)" fill="#c69e63" fill-opacity="0.42"/>
+        <ellipse cx="436" cy="272" rx="20" ry="12" transform="rotate(-8 436 272)" fill="#c69e63" fill-opacity="0.65"/>
+        
+  <text x="400" y="424" text-anchor="middle" fill="#f3ede2" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="600" letter-spacing="1.5">AKBARI ROASTED</text>
+  <text x="400" y="452" text-anchor="middle" fill="#cbb99e" font-family="system-ui, -apple-system, sans-serif" font-size="14" letter-spacing="2">PANTRY EDITION · PISTACHIOS</text>
+</svg>
