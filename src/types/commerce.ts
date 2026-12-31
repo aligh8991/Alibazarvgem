@@ -35,6 +35,7 @@ export interface GiftBundle {
   priceToman: number;
   compareAtToman: number;
   imageSrc: string;
+  accentColor?: string;
 }
 
 export interface CartItem {
