@@ -34,8 +34,7 @@ export const CATALOG_PRODUCTS: Product[] = [
       en: '24 months',
       ar: '٢٤ شهراً'
     },
-    accentColor: '#c26d1f',
-    icon: '🌺',
+    imageSrc: '/images/saffron.svg',
     subscriptionDiscountPct: 10,
     packs: [
       {
@@ -98,8 +97,7 @@ export const CATALOG_PRODUCTS: Product[] = [
       en: '18 months',
       ar: '١٨ شهراً'
     },
-    accentColor: '#4e6b48',
-    icon: '🫒',
+    imageSrc: '/images/olive-oil.svg',
     subscriptionDiscountPct: 8,
     packs: [
       {
@@ -162,8 +160,7 @@ export const CATALOG_PRODUCTS: Product[] = [
       en: '12 months',
       ar: '١٢ شهراً'
     },
-    accentColor: '#6d7f52',
-    icon: '🌰',
+    imageSrc: '/images/pistachios.svg',
     subscriptionDiscountPct: 12,
     packs: [
       {
@@ -226,8 +223,7 @@ export const CATALOG_PRODUCTS: Product[] = [
       en: '18 months (chilled)',
       ar: '١٨ شهراً (مبرد)'
     },
-    accentColor: '#8d4c36',
-    icon: '🌴',
+    imageSrc: '/images/dates.svg',
     subscriptionDiscountPct: 10,
     packs: [
       {
