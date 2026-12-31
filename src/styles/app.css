@@ -10,10 +10,10 @@
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(20, 17, 19, 0.94);
+  background: rgba(35, 25, 22, 0.96);
   backdrop-filter: blur(12px);
-  color: var(--text-primary);
-  border-bottom: 1px solid var(--border-color);
+  color: #fffdf9;
+  border-bottom: 1px solid rgba(255, 253, 249, 0.12);
 }
 
 .header-inner {
@@ -29,7 +29,7 @@
   align-items: center;
   gap: 10px;
   text-decoration: none;
-  color: var(--text-primary);
+  color: #fffdf9;
   font-weight: 700;
   font-size: 1rem;
   white-space: nowrap;
@@ -39,8 +39,8 @@
   width: 32px;
   height: 32px;
   border-radius: 9px;
-  background: var(--accent-brass);
-  color: #16110c;
+  background: var(--accent-gold);
+  color: #fffdf9;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -57,7 +57,7 @@
 
 .header-nav a {
   text-decoration: none;
-  color: var(--text-secondary);
+  color: rgba(255, 253, 249, 0.82);
   font-size: 0.9rem;
   font-weight: 500;
   white-space: nowrap;
@@ -65,7 +65,7 @@
 
 .header-nav a:hover,
 .header-nav a.active {
-  color: var(--accent-brass);
+  color: #e6c382;
 }
 
 .header-actions {
@@ -79,8 +79,8 @@
   display: inline-flex;
   align-items: center;
   gap: 2px;
-  background: var(--bg-subtle);
-  border: 1px solid var(--border-color);
+  background: rgba(255, 253, 249, 0.1);
+  border: 1px solid rgba(255, 253, 249, 0.14);
   border-radius: 999px;
   padding: 2px;
 }
@@ -88,7 +88,7 @@
 .lang-btn {
   border: 0;
   background: transparent;
-  color: var(--text-secondary);
+  color: rgba(255, 253, 249, 0.82);
   padding: 5px 10px;
   border-radius: 999px;
   font-size: 0.78rem;
@@ -98,17 +98,17 @@
 }
 
 .lang-btn.active {
-  background: var(--accent-brass);
-  color: #16110c;
+  background: #fffdf9;
+  color: #231916;
 }
 
 .cart-btn {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  border: 1px solid rgba(207, 163, 101, 0.45);
-  background: var(--accent-brass);
-  color: #16110c;
+  border: 1px solid rgba(230, 195, 130, 0.45);
+  background: var(--accent-gold);
+  color: #fffdf9;
   border-radius: 999px;
   padding: 7px 14px;
   font-size: 0.84rem;
@@ -118,8 +118,8 @@
 }
 
 .cart-badge {
-  background: var(--slate-header);
-  color: var(--text-primary);
+  background: #231916;
+  color: #fffdf9;
   border-radius: 999px;
   min-width: 20px;
   height: 20px;
@@ -138,6 +138,7 @@
   padding: 10px 20px;
   background: var(--slate-header-soft);
   border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
   -webkit-overflow-scrolling: touch;
 }
 
@@ -156,7 +157,7 @@
 .mobile-subnav a.active {
   background: var(--accent-brass);
   border-color: var(--accent-brass);
-  color: #16110c;
+  color: #fffdf9;
   font-weight: 600;
 }
 
@@ -166,9 +167,9 @@
 }
 
 .hero-card {
-  background: linear-gradient(140deg, var(--bg-surface) 0%, #1d1318 72%, #2b1d22 100%);
+  background: linear-gradient(135deg, #fffdf9 0%, #f4ede0 100%);
   color: var(--text-primary);
-  border: 1px solid rgba(207, 163, 101, 0.34);
+  border: 1px solid var(--border-color);
   border-radius: var(--radius-lg);
   padding: 28px 22px;
   box-shadow: var(--shadow-md);
@@ -176,13 +177,13 @@
 
 .hero-badge {
   display: inline-block;
-  background: rgba(122, 46, 58, 0.32);
-  border: 1px solid rgba(207, 163, 101, 0.45);
-  color: var(--accent-brass);
+  background: rgba(70, 89, 69, 0.12);
+  border: 1px solid rgba(70, 89, 69, 0.28);
+  color: var(--accent-sage);
   padding: 5px 13px;
   border-radius: 999px;
   font-size: 0.78rem;
-  font-weight: 600;
+  font-weight: 700;
   margin-bottom: 14px;
 }
 
@@ -222,6 +223,7 @@
   color: var(--text-secondary);
   display: grid;
   gap: 6px;
+  box-shadow: var(--shadow-sm);
 }
 
 .trust-box strong {
@@ -300,9 +302,9 @@
 }
 
 .filter-chip.active {
-  background: var(--accent-sage);
+  background: var(--accent-brass);
   border-color: var(--accent-brass);
-  color: var(--text-primary);
+  color: #fffdf9;
 }
 
 /* Cards & Media */
@@ -343,13 +345,13 @@
   position: absolute;
   bottom: 10px;
   inset-inline-start: 10px;
-  background: rgba(15, 13, 14, 0.88);
-  color: var(--accent-brass);
-  border: 1px solid rgba(207, 163, 101, 0.36);
+  background: rgba(255, 253, 249, 0.94);
+  color: var(--accent-sage);
+  border: 1px solid rgba(70, 89, 69, 0.28);
   border-radius: 999px;
   padding: 4px 11px;
   font-size: 0.76rem;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .card-body {
@@ -432,7 +434,7 @@
   left: 50%;
   transform: translateX(-50%);
   background: var(--accent-sage);
-  color: var(--text-primary);
+  color: #fffdf9;
   font-size: 0.64rem;
   padding: 1px 7px;
   border-radius: 999px;
@@ -477,7 +479,7 @@
 .price-main {
   font-size: 1.12rem;
   font-weight: 700;
-  color: var(--accent-brass);
+  color: var(--accent-gold);
 }
 
 .price-compare {
@@ -516,7 +518,7 @@
 
 .btn-primary {
   background: var(--accent-brass);
-  color: #16110c;
+  color: #fffdf9;
 }
 
 .btn-primary:hover {
@@ -524,9 +526,9 @@
 }
 
 .btn-outline-light {
-  background: transparent;
+  background: var(--bg-surface);
   color: var(--text-primary);
-  border-color: rgba(244, 239, 230, 0.35);
+  border-color: var(--border-color);
 }
 
 .btn-outline-slate {
@@ -557,8 +559,8 @@
   right: 0;
   z-index: 45;
   background: var(--slate-header);
-  border-top: 1px solid var(--border-color);
-  color: var(--text-primary);
+  border-top: 1px solid rgba(255, 253, 249, 0.14);
+  color: #fffdf9;
   padding: 12px 20px;
   display: flex;
   align-items: center;
@@ -571,7 +573,7 @@
 .drawer-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.68);
+  background: rgba(35, 25, 22, 0.52);
   z-index: 60;
   display: flex;
   justify-content: flex-end;
@@ -663,8 +665,8 @@ html[dir='rtl'] .drawer-backdrop {
   margin-top: 40px;
   padding: 28px 0 84px;
   background: var(--slate-header);
-  border-top: 1px solid var(--border-color);
-  color: var(--text-secondary);
+  border-top: 1px solid rgba(255, 253, 249, 0.12);
+  color: rgba(255, 253, 249, 0.78);
   font-size: 0.86rem;
 }
 
@@ -676,7 +678,7 @@ html[dir='rtl'] .drawer-backdrop {
 }
 
 .footer-links a {
-  color: var(--accent-brass);
+  color: #e6c382;
   text-decoration: none;
   font-size: 0.86rem;
 }
