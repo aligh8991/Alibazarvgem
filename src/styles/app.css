@@ -6,7 +6,7 @@
 }
 
 /* =========================================================
-   1. AMAZON-STYLE 2-TIER STICKY HEADER (RTL/LTR SAFE)
+   1. AMAZON-STYLE 2-TIER STICKY HEADER (NO LOGO, COLLAPSIBLE LOCALE)
    ========================================================= */
 .site-header {
   position: sticky;
@@ -32,25 +32,8 @@
   min-width: 0;
 }
 
-/* Hide legacy inline nav links on mobile so they never collide behind the switcher */
 .header-nav {
   display: none !important;
-}
-
-.brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  text-decoration: none;
-  color: #ffffff;
-  font-weight: 700;
-  font-size: 0.94rem;
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-
-.brand-mark {
-  display: none;
 }
 
 .header-deliver {
@@ -104,32 +87,91 @@
   border-color: rgba(255, 255, 255, 0.35);
 }
 
-.lang-switcher {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 999px;
-  padding: 2px;
+/* Collapsible Amazon-style Locale Dropdown */
+.locale-dropdown {
+  position: relative;
   flex-shrink: 0;
 }
 
-.lang-btn {
-  border: 0;
+.locale-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   background: transparent;
-  color: rgba(255, 255, 255, 0.88);
-  padding: 4px 9px;
-  border-radius: 999px;
-  font-size: 0.75rem;
+  color: #ffffff;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 6px 9px;
+  font-size: 0.8rem;
   font-weight: 700;
   cursor: pointer;
+  min-height: 36px;
   white-space: nowrap;
 }
 
-.lang-btn.active {
+.locale-trigger:hover,
+.locale-trigger[aria-expanded='true'] {
+  border-color: rgba(255, 255, 255, 0.38);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.locale-popover {
+  position: absolute;
+  top: calc(100% + 6px);
+  inset-inline-end: 0;
+  min-width: 186px;
   background: #ffffff;
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 8px;
+  box-shadow: var(--shadow-md);
+  z-index: 80;
+  display: grid;
+  gap: 4px;
+}
+
+.locale-popover-title {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.locale-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--text-primary);
+  padding: 7px 8px;
+  border-radius: 7px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: start;
+}
+
+.locale-option:hover,
+.locale-option.active {
+  background: var(--bg-subtle);
   color: var(--slate-header);
+}
+
+.locale-radio {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  border: 2px solid var(--text-secondary);
+  flex-shrink: 0;
+}
+
+.locale-option.active .locale-radio {
+  border-color: var(--accent-brass);
+  background: var(--accent-brass);
 }
 
 .cart-btn {
@@ -166,17 +208,18 @@
   padding: 0 5px;
 }
 
-/* Full-width Amazon-style search bar (drops to row 2 on mobile, centered on desktop) */
+/* Always-visible Amazon-style search bar */
 .header-search {
+  display: flex !important;
   order: 3;
   flex: 1 1 100%;
-  display: flex;
   align-items: stretch;
   width: 100%;
   background: #ffffff;
   border-radius: 8px;
   overflow: hidden;
   border: 2px solid transparent;
+  min-height: 40px;
 }
 
 .header-search:focus-within {
@@ -192,7 +235,7 @@
   font-size: 0.78rem;
   font-weight: 600;
   cursor: pointer;
-  max-width: 108px;
+  max-width: 112px;
 }
 
 .header-search input {
@@ -221,7 +264,7 @@
   background: var(--accent-brass-hover);
 }
 
-/* Tier 2 Department Rail (Amazon sub-nav) */
+/* Tier 2 Department Rail */
 .mobile-subnav {
   display: flex;
   align-items: center;
@@ -256,7 +299,7 @@
 }
 
 /* =========================================================
-   2. HERO & TRUST STRIP
+   2. HERO, TRUST, CARDS, PACK PILLS & PANELS
    ========================================================= */
 .hero {
   padding-block: 20px 10px;
@@ -332,9 +375,6 @@
   font-size: 0.92rem;
 }
 
-/* =========================================================
-   3. SECTIONS, TOOLBAR & FILTER CHIPS
-   ========================================================= */
 .section {
   padding-block: 24px;
 }
@@ -406,9 +446,6 @@
   color: #ffffff;
 }
 
-/* =========================================================
-   4. PRODUCT CARDS & PACK PILLS (OVERFLOW HOTFIX)
-   ========================================================= */
 .products-grid,
 .bundles-grid {
   display: grid;
@@ -443,7 +480,6 @@
   display: block;
 }
 
-/* Moved to top-start so it never covers the SVG plate title/subtitle */
 .card-origin-chip {
   position: absolute;
   top: 10px;
@@ -501,7 +537,6 @@
   margin-bottom: 4px;
 }
 
-/* Mobile-first stacked pack pills so long Persian labels + unit prices never clip or overlap */
 .pack-pills {
   display: grid;
   grid-template-columns: 1fr;
@@ -621,9 +656,6 @@
   text-decoration: none;
 }
 
-/* =========================================================
-   5. BUTTONS, PANELS, DRAWER & FOOTER
-   ========================================================= */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -706,6 +738,7 @@
   font-size: var(--fs-meta);
 }
 
+/* Drawer */
 .drawer-backdrop {
   position: fixed;
   inset: 0;
@@ -796,20 +829,42 @@ html[dir='rtl'] .drawer-backdrop {
   gap: 8px;
 }
 
+/* =========================================================
+   3. AMAZON-STYLE FOOTER (BACK TO TOP + COLUMNS + LOCALE BAND)
+   ========================================================= */
 .site-footer {
   margin-top: 36px;
-  padding: 28px 0 80px;
+  padding-bottom: 72px;
   background: var(--slate-header);
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  color: rgba(255, 255, 255, 0.8);
+  color: rgba(255, 255, 255, 0.84);
   font-size: var(--fs-meta);
+}
+
+.footer-back-to-top {
+  display: block;
+  width: 100%;
+  text-align: center;
+  padding: 13px 16px;
+  background: var(--slate-header-soft);
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.86rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.footer-back-to-top:hover {
+  background: #273447;
+}
+
+.footer-main {
+  padding-block: 28px 22px;
 }
 
 .footer-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
   gap: 20px;
-  margin-bottom: 20px;
 }
 
 .footer-col h4 {
@@ -820,13 +875,74 @@ html[dir='rtl'] .drawer-backdrop {
 
 .footer-col a {
   display: block;
-  color: #e6c068;
+  color: rgba(255, 255, 255, 0.82);
   text-decoration: none;
   padding-block: 3px;
 }
 
+.footer-col a:hover {
+  color: #e6c068;
+  text-decoration: underline;
+}
+
+.footer-locale-band {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding-block: 16px;
+}
+
+.footer-locale-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 14px;
+}
+
+.footer-locale-label {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.82rem;
+}
+
+.footer-locale-actions {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.footer-locale-btn {
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: transparent;
+  color: #ffffff;
+  border-radius: 6px;
+  padding: 5px 11px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.footer-locale-btn.active {
+  border-color: var(--accent-brass);
+  background: rgba(197, 139, 42, 0.2);
+  color: #f3d28b;
+}
+
+.footer-region-pill {
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 6px;
+  padding: 5px 11px;
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.footer-copyright {
+  background: #0c1118;
+  padding-block: 12px;
+  text-align: center;
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.68);
+}
+
 /* =========================================================
-   6. DESKTOP BREAKPOINTS
+   4. DESKTOP BREAKPOINTS
    ========================================================= */
 @media (min-width: 640px) {
   .trust-strip {
@@ -875,7 +991,7 @@ html[dir='rtl'] .drawer-backdrop {
     gap: 10px;
   }
   .site-footer {
-    padding-bottom: 36px;
+    padding-bottom: 0;
   }
   .pdp-layout {
     grid-template-columns: 1.1fr 1fr;
