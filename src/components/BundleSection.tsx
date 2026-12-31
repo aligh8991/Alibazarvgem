@@ -17,10 +17,8 @@ export function BundleSection({ locale, dict, onAddBundle }: Props) {
   return (
     <section className="section" id="bundles">
       <div className="section-header">
-        <div>
-          <h2 className="section-title">{t(dict, 'bundlesTitle')}</h2>
-          <p className="section-subtitle">{t(dict, 'bundlesSubtitle')}</p>
-        </div>
+        <h2 className="section-title">{t(dict, 'bundlesTitle')}</h2>
+        <p className="section-subtitle">{t(dict, 'bundlesSubtitle')}</p>
       </div>
 
       <div className="bundles-grid">
@@ -36,7 +34,7 @@ export function BundleSection({ locale, dict, onAddBundle }: Props) {
               <p className="card-desc">{bundle.description[locale]}</p>
               <div className="grade-tag">{bundle.itemsSummary[locale]}</div>
 
-              <label className="field-label">
+              <label className="pack-label">
                 <span>{t(dict, 'giftNoteLabel')}</span>
                 <input
                   type="text"
