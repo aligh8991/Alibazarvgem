@@ -14,6 +14,16 @@ export const CATALOG_PRODUCTS: Product[] = [
       en: 'Single-origin crimson saffron threads with high crocin aroma and deep color yield.',
       ar: 'خيوط زعفران حمراء فاخرة من حصاد العام برائحة قوية ولون غني.'
     },
+    grade: {
+      fa: 'ISO 3632 گرید ۱ • سوپرنگین',
+      en: 'ISO 3632 Grade I • Super Negin',
+      ar: 'أيزو ٣٦٣٢ درجة ١ • سوبر نقين'
+    },
+    storageNote: {
+      fa: 'دور از نور مستقیم و رطوبت، در قوطی دربسته نگهداری شود.',
+      en: 'Store in an airtight container away from direct sunlight and humidity.',
+      ar: 'يُحفظ في عبوة محكمة بعيداً عن الضوء المباشر والرطوبة.'
+    },
     origin: {
       fa: 'قائنات، خراسان جنوبی',
       en: 'Qaenat, South Khorasan',
@@ -24,7 +34,7 @@ export const CATALOG_PRODUCTS: Product[] = [
       en: '24 months',
       ar: '٢٤ شهراً'
     },
-    accentColor: '#d97706',
+    accentColor: '#c26d1f',
     icon: '🌺',
     subscriptionDiscountPct: 10,
     packs: [
@@ -68,6 +78,16 @@ export const CATALOG_PRODUCTS: Product[] = [
       en: 'Cold-pressed early harvest olive oil bottled in UV-protective glass.',
       ar: 'معصور على البارد بحموضة منخفضة وعبوة داكنة حامية من الضوء.'
     },
+    grade: {
+      fa: 'فرابکر • اسیدیته کمتر از ۰.۵٪',
+      en: 'Extra Virgin • Acidity < 0.5%',
+      ar: 'بكر ممتاز • حموضة أقل من ٠.٥٪'
+    },
+    storageNote: {
+      fa: 'در دمای خنک و تاریک (۱۴ تا ۲۰ درجه سانتی‌گراد) نگهداری شود.',
+      en: 'Keep in a cool, dark pantry (14–20°C) with cap tightly sealed.',
+      ar: 'يُحفظ في مكان بارد ومظلم (١٤–٢٠ درجة مئوية).'
+    },
     origin: {
       fa: 'رودبار، گیلان',
       en: 'Rudbar, Gilan',
@@ -78,7 +98,7 @@ export const CATALOG_PRODUCTS: Product[] = [
       en: '18 months',
       ar: '١٨ شهراً'
     },
-    accentColor: '#4d6b3c',
+    accentColor: '#4e6b48',
     icon: '🫒',
     subscriptionDiscountPct: 8,
     packs: [
@@ -122,6 +142,16 @@ export const CATALOG_PRODUCTS: Product[] = [
       en: 'Long-kernel Akbari pistachios lightly roasted with sea salt for crisp crunch.',
       ar: 'فستق أكبري فاخر محمص بملح البحر الخفيف بقرمشة طازجة.'
     },
+    grade: {
+      fa: 'اکبری ممتاز • انس ۲۲/۲۴',
+      en: 'Prime Akbari • 22/24 oz Count',
+      ar: 'أكبري ممتاز • فرز ٢٢/٢٤'
+    },
+    storageNote: {
+      fa: 'بسته‌بندی وکیوم؛ پس از باز شدن در جای خشک یا یخچال نگهداری شود.',
+      en: 'Vacuum-sealed; refrigerate after opening to preserve crunch.',
+      ar: 'مغلّف بالتفريغ؛ يُفضل تبريده بعد الفتح للحفاظ على القرمشة.'
+    },
     origin: {
       fa: 'رفسنجان، کرمان',
       en: 'Rafsanjan, Kerman',
@@ -132,7 +162,7 @@ export const CATALOG_PRODUCTS: Product[] = [
       en: '12 months',
       ar: '١٢ شهراً'
     },
-    accentColor: '#7c8b4e',
+    accentColor: '#6d7f52',
     icon: '🌰',
     subscriptionDiscountPct: 12,
     packs: [
@@ -176,6 +206,16 @@ export const CATALOG_PRODUCTS: Product[] = [
       en: 'Soft, naturally sweet dark dates hand-sorted with no added syrup.',
       ar: 'تمور طرية وغنية بحلاوة طبيعية دون إضافة سكر أو شراب.'
     },
+    grade: {
+      fa: 'صادراتی بم • رطوبت کنترل‌شده',
+      en: 'Export Bam • Controlled Moisture',
+      ar: 'تصدير بم • رطوبة مضبوطة'
+    },
+    storageNote: {
+      fa: 'در یخچال (۰ تا ۵ درجه سانتی‌گراد) برای ماندگاری حداکثری.',
+      en: 'Keep refrigerated (0–5°C) for peak texture and shelf life.',
+      ar: 'يُحفظ في الثلاجة (٠–٥ درجات مئوية) لأفضل قوام.'
+    },
     origin: {
       fa: 'بم، کرمان',
       en: 'Bam, Kerman',
@@ -186,7 +226,7 @@ export const CATALOG_PRODUCTS: Product[] = [
       en: '18 months (chilled)',
       ar: '١٨ شهراً (مبرد)'
     },
-    accentColor: '#9a4f38',
+    accentColor: '#8d4c36',
     icon: '🌴',
     subscriptionDiscountPct: 10,
     packs: [

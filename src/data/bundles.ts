@@ -42,7 +42,7 @@ export const GIFT_BUNDLES: GiftBundle[] = [
     },
     priceToman: 1750000,
     compareAtToman: 1900000,
-    accentColor: '#4d6b3c',
+    accentColor: '#4e6b48',
     icon: '🧺'
   }
 ];
