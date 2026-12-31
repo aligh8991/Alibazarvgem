@@ -1,25 +1,34 @@
 :root {
-  --bg-page: #f6f2ea;
-  --bg-surface: #fffdf9;
-  --bg-subtle: #ece5d8;
-  --slate-header: #231916;
-  --slate-header-soft: #efe8da;
-  --text-primary: #231916;
-  --text-secondary: #645850;
-  --border-color: rgba(35, 25, 22, 0.14);
+  /* 60% Dominant: Clean Warm Alabaster Canvas & Pure Cards */
+  --bg-page: #f7f4ee;
+  --bg-surface: #ffffff;
+  --bg-subtle: #efebe3;
 
-  --accent-brass: #6e2630;
-  --accent-brass-hover: #581d25;
-  --accent-brass-soft: rgba(110, 38, 48, 0.08);
-  --accent-sage: #465945;
-  --accent-gold: #9e742b;
+  /* 30% Structural Anchor: Deep Navy-Slate (Amazon/Alibaba Trust) */
+  --slate-header: #161d26;
+  --slate-header-soft: #222b38;
+  --text-primary: #181c20;
+  --text-secondary: #565e68;
+  --border-color: rgba(22, 29, 38, 0.12);
 
+  /* 10% Action Accent: High-Contrast Saffron Amber (Amazon-style Von Restorff CTA) */
+  --accent-brass: #d97706;
+  --accent-brass-hover: #b45309;
+  --accent-brass-soft: rgba(217, 119, 6, 0.10);
+
+  /* Semantic Trust & Harvest Signals (never competing with primary CTA) */
+  --accent-sage: #1e6f50;
+  --accent-sage-soft: rgba(30, 111, 80, 0.10);
+  --accent-gold: #9a6700;
+  --accent-danger: #b42318;
+
+  /* Elevation & Rhythm */
   --radius-sm: 10px;
   --radius-md: 14px;
   --radius-lg: 20px;
-  --shadow-sm: 0 4px 16px rgba(35, 25, 22, 0.06);
-  --shadow-md: 0 16px 38px rgba(35, 25, 22, 0.12);
-  --container-max: 1160px;
+  --shadow-sm: 0 2px 10px rgba(22, 29, 38, 0.05);
+  --shadow-md: 0 12px 32px rgba(22, 29, 38, 0.10);
+  --container-max: 1180px;
 }
 
 *,
