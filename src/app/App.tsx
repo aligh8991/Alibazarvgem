@@ -1,25 +1,27 @@
 import { useEffect, useMemo, useState } from 'react';
-import { CATALOG_PRODUCTS } from '../data/catalog';
-import { GIFT_BUNDLES } from '../data/bundles';
+import { BrowserRouter, NavLink, Route, Routes } from 'react-router-dom';
 import type {
   CartItem,
   GiftBundle,
   Locale,
   PackOption,
   Product,
-  ProductCategory,
   SubscriptionCadence
 } from '../types/commerce';
 import { getDirection, loadLocaleDictionary, t, type Dictionary } from '../utils/i18n';
 import { LanguageSwitcher } from '../components/LanguageSwitcher';
-import { ProductCard } from '../components/ProductCard';
-import { BundleSection } from '../components/BundleSection';
 import { CartDrawer } from '../components/CartDrawer';
+import { HomePage } from '../pages/HomePage';
+import { CatalogPage } from '../pages/CatalogPage';
+import { ProductDetailPage } from '../pages/ProductDetailPage';
+import { BundlesPage } from '../pages/BundlesPage';
+import { SubscriptionsPage } from '../pages/SubscriptionsPage';
+import { WholesalePage } from '../pages/WholesalePage';
+import { AboutPage, PoliciesPage } from '../pages/InfoPages';
 
 export function App() {
   const [locale, setLocale] = useState<Locale>('fa');
   const [dict, setDict] = useState<Dictionary>({});
-  const [category, setCategory] = useState<'all' | ProductCategory>('all');
   const [cart, setCart] = useState<CartItem[]>([]);
   const [cartOpen, setCartOpen] = useState(false);
 
@@ -29,12 +31,7 @@ export function App() {
     void loadLocaleDictionary(locale).then(setDict);
   }, [locale]);
 
-  const filteredProducts = useMemo(() => {
-    if (category === 'all') return CATALOG_PRODUCTS;
-    return CATALOG_PRODUCTS.filter((p) => p.category === category);
-  }, [category]);
-
-  const cartCount = useMemo(() => cart.reduce((sum, item) => sum + item.quantity, 0), [cart]);
+  const cartCount = useMemo(() => cart.reduce((sum, i) => sum + i.quantity, 0), [cart]);
 
   const handleAddProduct = ({
     product,
@@ -108,28 +105,34 @@ export function App() {
     setCart((prev) => prev.filter((i) => i.id !== id));
   };
 
-  const filters: { id: 'all' | ProductCategory; labelKey: string }[] = [
-    { id: 'all', labelKey: 'filterAll' },
-    { id: 'saffron', labelKey: 'filterSaffron' },
-    { id: 'olive_oil', labelKey: 'filterOil' },
-    { id: 'nuts', labelKey: 'filterNuts' },
-    { id: 'dates', labelKey: 'filterDates' }
+  const navItems = [
+    { to: '/', labelKey: 'navHome' },
+    { to: '/catalog', labelKey: 'navCatalog' },
+    { to: '/bundles', labelKey: 'navBundles' },
+    { to: '/subscriptions', labelKey: 'navSubscriptions' },
+    { to: '/wholesale', labelKey: 'navWholesale' }
   ];
 
   return (
-    <div>
+    <BrowserRouter>
       <header className="site-header">
         <div className="container header-inner">
-          <a href="#top" className="brand">
-            <span className="brand-mark" aria-hidden="true">
-              ✦
-            </span>
+          <NavLink to="/" className="brand">
+            <span className="brand-mark">✦</span>
             <span>{t(dict, 'brandName')}</span>
-          </a>
+          </NavLink>
 
           <nav className="header-nav" aria-label="Primary">
-            <a href="#products">{t(dict, 'navProducts')}</a>
-            <a href="#bundles">{t(dict, 'navBundles')}</a>
+            {navItems.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.to === '/'}
+                className={({ isActive }) => (isActive ? 'active' : '')}
+              >
+                {t(dict, item.labelKey)}
+              </NavLink>
+            ))}
           </nav>
 
           <div className="header-actions">
@@ -140,69 +143,62 @@ export function App() {
             </button>
           </div>
         </div>
+
+        <nav className="mobile-subnav" aria-label="Mobile navigation">
+          {navItems.map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              end={item.to === '/'}
+              className={({ isActive }) => (isActive ? 'active' : '')}
+            >
+              {t(dict, item.labelKey)}
+            </NavLink>
+          ))}
+        </nav>
       </header>
 
-      <main id="top" className="container">
-        <section className="hero">
-          <div className="hero-card">
-            <span className="hero-badge">{t(dict, 'heroBadge')}</span>
-            <h1 className="hero-title">{t(dict, 'heroTitle')}</h1>
-            <p className="hero-subtitle">{t(dict, 'heroSubtitle')}</p>
-            <div className="hero-actions">
-              <a href="#products" className="btn btn-primary">
-                {t(dict, 'heroCta')}
-              </a>
-              <a href="#bundles" className="btn btn-outline-light">
-                {t(dict, 'heroSecondary')}
-              </a>
-            </div>
-          </div>
-        </section>
-
-        <section id="products" className="section">
-          <div className="section-header">
-            <h2 className="section-title">{t(dict, 'navProducts')}</h2>
-            <p className="section-subtitle">{t(dict, 'brandTagline')}</p>
-          </div>
-
-          <div className="filter-bar" role="tablist">
-            {filters.map((f) => (
-              <button
-                key={f.id}
-                type="button"
-                role="tab"
-                aria-selected={category === f.id}
-                className={`filter-chip ${category === f.id ? 'active' : ''}`}
-                onClick={() => setCategory(f.id)}
-              >
-                {t(dict, f.labelKey)}
-              </button>
-            ))}
-          </div>
-
-          <div className="products-grid">
-            {filteredProducts.map((product) => (
-              <ProductCard
-                key={product.id}
-                product={product}
-                locale={locale}
-                dict={dict}
-                onAddToCart={handleAddProduct}
-              />
-            ))}
-          </div>
-        </section>
-
-        <BundleSection
-          bundles={GIFT_BUNDLES}
-          locale={locale}
-          dict={dict}
-          onAddBundle={handleAddBundle}
+      <Routes>
+        <Route
+          path="/"
+          element={<HomePage locale={locale} dict={dict} onAddProduct={handleAddProduct} />}
         />
-      </main>
+        <Route
+          path="/catalog"
+          element={<CatalogPage locale={locale} dict={dict} onAddProduct={handleAddProduct} />}
+        />
+        <Route
+          path="/products/:id"
+          element={
+            <ProductDetailPage locale={locale} dict={dict} onAddToCart={handleAddProduct} />
+          }
+        />
+        <Route
+          path="/bundles"
+          element={<BundlesPage locale={locale} dict={dict} onAddBundle={handleAddBundle} />}
+        />
+        <Route path="/subscriptions" element={<SubscriptionsPage locale={locale} dict={dict} />} />
+        <Route path="/wholesale" element={<WholesalePage dict={dict} />} />
+        <Route path="/about" element={<AboutPage dict={dict} />} />
+        <Route path="/policies" element={<PoliciesPage dict={dict} />} />
+        <Route
+          path="*"
+          element={<HomePage locale={locale} dict={dict} onAddProduct={handleAddProduct} />}
+        />
+      </Routes>
 
       <footer className="site-footer">
-        <div className="container">{t(dict, 'footerNote')}</div>
+        <div className="container">
+          <div className="footer-links">
+            <NavLink to="/catalog">{t(dict, 'navCatalog')}</NavLink>
+            <NavLink to="/bundles">{t(dict, 'navBundles')}</NavLink>
+            <NavLink to="/subscriptions">{t(dict, 'navSubscriptions')}</NavLink>
+            <NavLink to="/wholesale">{t(dict, 'navWholesale')}</NavLink>
+            <NavLink to="/about">{t(dict, 'navAbout')}</NavLink>
+            <NavLink to="/policies">{t(dict, 'navPolicies')}</NavLink>
+          </div>
+          <div>{t(dict, 'footerNote')}</div>
+        </div>
       </footer>
 
       <CartDrawer
@@ -214,6 +210,6 @@ export function App() {
         onUpdateQty={handleUpdateQty}
         onRemove={handleRemove}
       />
-    </div>
+    </BrowserRouter>
   );
 }
