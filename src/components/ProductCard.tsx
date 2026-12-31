@@ -44,14 +44,9 @@ export function ProductCard({ product, locale, dict, onAddToCart }: Props) {
 
   return (
     <article className="card">
-      <div
-        className="card-visual"
-        style={{ background: `linear-gradient(135deg, ${product.accentColor}, #1d2935)` }}
-      >
-        <span className="card-emoji" aria-hidden="true">
-          {product.icon}
-        </span>
-        <span className="card-meta-pill">{product.origin[locale]}</span>
+      <div className="card-media">
+        <img src={product.imageSrc} alt={product.name[locale]} loading="lazy" />
+        <span className="card-origin-chip">{product.origin[locale]}</span>
       </div>
 
       <div className="card-body">

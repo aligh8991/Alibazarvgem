@@ -1,4 +1,4 @@
-import type { CartItem, Locale } from '../types/commerce';
+import type { CartItem, Locale, SubscriptionCadence } from '../types/commerce';
 import type { Dictionary } from '../utils/i18n';
 import { t } from '../utils/i18n';
 import { formatPrice } from '../utils/currency';
@@ -11,6 +11,12 @@ interface Props {
   onClose: () => void;
   onUpdateQty: (id: string, delta: number) => void;
   onRemove: (id: string) => void;
+}
+
+function cadenceLabel(cadence: SubscriptionCadence | undefined, dict: Dictionary): string {
+  if (cadence === 'biweekly') return t(dict, 'cadenceBiweekly');
+  if (cadence === 'quarterly') return t(dict, 'cadenceQuarterly');
+  return t(dict, 'cadenceMonthly');
 }
 
 export function CartDrawer({
@@ -31,7 +37,7 @@ export function CartDrawer({
       <div className="drawer-panel" onClick={(e) => e.stopPropagation()}>
         <div className="drawer-header">
           <strong>{t(dict, 'cartTitle')}</strong>
-          <button type="button" className="drawer-close" onClick={onClose} aria-label="Close">
+          <button type="button" className="drawer-close" onClick={onClose} aria-label={t(dict, 'remove')}>
             ✕
           </button>
         </div>
@@ -48,7 +54,7 @@ export function CartDrawer({
                     {item.packLabel && <div className="card-desc">{item.packLabel[locale]}</div>}
                     {item.isSubscription && (
                       <div className="card-desc">
-                        {t(dict, 'subLabel')} • {item.cadence}
+                        {t(dict, 'subLabel')} • {cadenceLabel(item.cadence, dict)}
                       </div>
                     )}
                     {item.giftNote && <div className="card-desc">“{item.giftNote}”</div>}
